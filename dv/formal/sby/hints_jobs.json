@@ -1,0 +1,13 @@
+{
+ "defaults": {"engine": "smtbmc --keep-going yices"},
+ "jobs": [
+  {
+   "name": "base_bmc",
+   "assert": ["Base_I_Fast", "Base_I_NoErr", "Base_I_Addr", "Base_I_CSR", "Base_I_PC",
+              "Base_R_Fast", "Base_R_NoErr", "Base_R_Addr", "Base_R_CSR", "Base_R_PC",
+              "Base_Shift_Fast", "Base_Shift_NoErr", "Base_Shift_Addr", "Base_Shift_CSR", "Base_Shift_PC"],
+   "mode": "bmc",
+   "depth": 10
+  }
+ ]
+}

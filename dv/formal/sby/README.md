@@ -71,6 +71,23 @@ There are two causes, both in `sail-riscv/model/` of the pinned specification:
    (`riscv_insts_cext.sail`), which writes the register and so clears its tag. The RTL writes
    nothing.
 
+### A wider check
+
+`top_jobs.json` is a second job with 19 properties: `Top_{Addr,CSR,PC}`, which state the
+agreement for every instruction, and the properties of the encodings next to the HINTs
+(`Illegal_{Fast,Addr,CSR,PC}`, `Special_EBreak_{Fast,Addr,CSR,PC}`,
+`CheriJump_CJalR_{Addr,CSR,PC}` and `Base_Lui_{Fast,NoErr,Addr,CSR,PC}`). It is 8 cycles deep,
+because the solver did not finish the ninth cycle within an hour.
+
+| Configuration | Result |
+|---|---|
+| `main` (`7263188d`) | **FAIL**: `Top_Addr`, `Top_CSR`, `Top_PC`, on `c.srai x10, 0` (`0x8501`) and `c.addi x16, 0` (`0x0801`) as the first instruction |
+| `main` with the patched specification | pass |
+
+Run it like the first job, with `sby/top_jobs.json` in `J` and `top_bmc` in place of `base_bmc`
+in the paths. `CheriJump_CJalR_FastErr` and `CheriJump_CJalR_FastNormal` are left out: they chain
+two `|->`, which the Verific import of yosys does not support.
+
 ## Proposed change to the specification
 
 `sail-riscv-compressed-hints.patch` is a patch for `lowRISC/sail-riscv`, branch `ibex`, at
@@ -150,6 +167,7 @@ ignores.
 | File | Purpose |
 |---|---|
 | `hints_jobs.json` | the sby job: which properties, bounded check, depth, engine |
+| `top_jobs.json` | the wider sby job, see "A wider check" |
 | `run_jobs.py` | selects the job's properties, stages the sources, writes the `.sby` file, runs sby |
 | `select_props.py` | keeps the chosen psgen properties and drops the rest; property text is not edited |
 | `stage.sh` | copies the RTL (`make fusesoc`), the specification (`make sv`), `check/` and the property file into one tree, with a file list for yosys and one for Aristotle |

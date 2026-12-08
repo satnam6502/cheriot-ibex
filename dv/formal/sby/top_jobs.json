@@ -1,0 +1,15 @@
+{
+ "defaults": {"engine": "smtbmc --keep-going yices"},
+ "jobs": [
+  {
+   "name": "top_bmc",
+   "assert": ["Top_Addr", "Top_CSR", "Top_PC",
+              "Illegal_Fast", "Illegal_Addr", "Illegal_CSR", "Illegal_PC",
+              "Special_EBreak_Fast", "Special_EBreak_Addr", "Special_EBreak_CSR", "Special_EBreak_PC",
+              "CheriJump_CJalR_Addr", "CheriJump_CJalR_CSR", "CheriJump_CJalR_PC",
+              "Base_Lui_Fast", "Base_Lui_NoErr", "Base_Lui_Addr", "Base_Lui_CSR", "Base_Lui_PC"],
+   "mode": "bmc",
+   "depth": 8
+  }
+ ]
+}
